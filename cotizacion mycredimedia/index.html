@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Cotizaciones - MyCrediMedia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <a href="#" class="logo-container">
+            <img src="logo mycredimedia.png" alt="Logo MyCrediMedia">
+            <span class="company-name">MyCrediMedia</span>
+        </a>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h2 class="card-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                Crear Nueva Cotización
+            </h2>
+            
+            <form id="quote-form">
+                <label for="nombre_cliente">Nombre del Cliente</label>
+                <input type="text" id="nombre_cliente" name="nombre_cliente" placeholder="Ej: Juan Pérez" required>
+                
+                <hr class="form-divider">
+
+                <div class="form-grid">
+                    <div>
+                        <label for="monto_total">Monto del Préstamo</label>
+                        <input type="number" id="monto_total" name="monto_total" value="250000" required>
+                    </div>
+                    <div>
+                        <label for="numero_cuotas">Total de Cuotas</label>
+                        <input type="number" id="numero_cuotas" name="numero_cuotas" value="48" required>
+                    </div>
+                </div>
+                
+                <div class="form-grid-3">
+                     <div>
+                        <label for="marca_vehiculo">Marca</label>
+                        <input type="text" id="marca_vehiculo" name="marca_vehiculo" value="DAIHATSU" required>
+                    </div>
+                    <div>
+                        <label for="modelo_vehiculo">Modelo</label>
+                        <input type="text" id="modelo_vehiculo" name="modelo_vehiculo" value="HIJET" required>
+                    </div>
+                    <div>
+                        <label for="ano_vehiculo">Año</label>
+                        <input type="number" id="ano_vehiculo" name="ano_vehiculo" value="2013" required>
+                    </div>
+                </div>
+                
+                <div class="form-grid-3">
+                    <div>
+                        <label>Monto 1ras Cuotas</label>
+                        <input type="number" id="cuotas_iniciales_monto" name="cuotas_iniciales_monto" value="14075" step="0.01" required>
+                    </div>
+                     <div>
+                        <label>Monto Cuotas Sig.</label>
+                        <input type="number" id="cuotas_siguientes_monto" name="cuotas_siguientes_monto" value="12280" step="0.01" required>
+                    </div>
+                     <div>
+                        <label>GPS y Garantía</label>
+                        <input type="number" id="inicial_gps_kogarantia" name="inicial_gps_kogarantia" value="8815" step="0.01" required>
+                    </div>
+                </div>
+
+                <button type="submit" style="margin-top: 2rem;">Generar y Guardar Cotización</button>
+            </form>
+
+            <div id="resultado-area" style="display: none; margin-top: 2rem;">
+                <hr class="form-divider">
+                <pre id="resultado-texto"></pre>
+                <button id="copiar-btn">Copiar Texto al Portapapeles</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-header">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"></path><path d="M3.51 15a9 9 0 1 0 2.19-9.51L1 10"></path></svg>
+                Historial de Cotizaciones
+            </h2>
+            <ul id="historial-lista">
+            </ul>
+        </div>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>
