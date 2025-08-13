@@ -1,0 +1,252 @@
+/* --- Importar Fuente Profesional --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- Variables de Color para MyCrediMedia (Extraídas del Logo) --- */
+:root {
+    --brand-blue: #0d2a4e;      /* Azul oscuro del logo */
+    --brand-gold: #c59929;      /* Dorado/Amarillo del logo */
+    --background-color: #f4f7f9;
+    --card-background: #ffffff;
+    --text-primary: #1c1c1c;
+    --text-secondary: #5a6268;
+    --border-color: #e0e0e0;
+    --danger-color: #d90429;
+}
+
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* --- Encabezado y Logo --- */
+/* --- ENCABEZADO Y LOGO (SECCIÓN ACTUALIZADA) --- */
+
+.app-header {
+    background-color: var(--card-background);
+    padding: 0.75rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* CAMBIO: De 'center' a 'flex-start' para alinear a la izquierda */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo-container {
+    display: flex; /* NUEVO: Para alinear logo y texto */
+    align-items: center;
+    text-decoration: none; /* NUEVO: Para quitar el subrayado del enlace */
+}
+
+.logo-container img {
+    height: 50px; /* Ajuste ligero en la altura del logo */
+    width: auto;
+}
+
+/* NUEVO: Estilos para el texto del nombre de la empresa */
+.logo-container .company-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brand-blue);
+    margin-left: 0.75rem; /* Espacio entre el logo y el texto */
+}
+
+/* --- Contenedor Principal y Tarjetas --- */
+.container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid var(--border-color);
+}
+
+.card-header {
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--brand-blue);
+}
+
+/* --- Formularios y Botones --- */
+label {
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+input[type="text"],
+input[type="number"] {
+    background-color: #f8f9fa;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-size: 1rem;
+}
+
+input:focus {
+    background-color: var(--card-background);
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 3px rgba(197, 153, 41, 0.2);
+}
+
+/* Botón principal (Generar y Copiar) */
+button, button[type="submit"] {
+    background-color: var(--brand-gold);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    width: 100%;
+}
+
+button:hover, button[type="submit"]:hover {
+    background-color: #daa520; /* Un dorado un poco más oscuro al pasar el mouse */
+    transform: translateY(-2px);
+}
+
+/* --- Área de Resultado --- */
+pre {
+    background-color: #f0f4f8; /* Un azul muy claro */
+    padding: 1rem;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+    color: var(--brand-blue);
+    border: 1px dashed var(--brand-blue);
+}
+
+/* --- Historial de Cotizaciones --- */
+#historial-lista {
+    list-style-type: none;
+    padding: 0;
+}
+
+#historial-lista li {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    transition: box-shadow 0.2s;
+}
+
+#historial-lista li:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.historial-botones button {
+    margin-left: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8em;
+    width: auto;
+}
+
+/* Botón secundario (Cargar) */
+button[name="cargar"] {
+    background-color: var(--brand-blue);
+}
+button[name="cargar"]:hover {
+    background-color: #0b2340;
+}
+
+/* Botón de peligro (Borrar) */
+button[name="borrar"] {
+    background: none;
+    border: 1px solid var(--danger-color);
+    color: var(--danger-color);
+}
+button[name="borrar"]:hover {
+    background-color: var(--danger-color);
+    color: white;
+}
+/* ... (Todo tu código CSS existente va aquí arriba) ... */
+
+/* --- Formularios y Botones --- */
+
+/* AÑADE ESTAS NUEVAS CLASES */
+.form-divider {
+    margin: 2rem 0;
+    border-color: #f0f0f0;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* ===================================================================
+   NUEVO: DISEÑO RESPONSIVO PARA MÓVILES Y PANTALLAS PEQUEÑAS
+===================================================================
+*/
+@media (max-width: 768px) {
+    /* Ajustes generales para pantallas pequeñas */
+    .container {
+        margin-top: 1rem;
+        padding: 0 0.5rem;
+    }
+    .card {
+        padding: 1rem;
+    }
+
+    /* Ajuste en el encabezado */
+    .app-header {
+        padding: 0.5rem 1rem;
+    }
+    .logo-container img {
+        height: 40px; /* Logo un poco más pequeño */
+    }
+    .logo-container .company-name {
+        font-size: 1.2rem; /* Texto del logo más pequeño */
+    }
+
+    /* La magia principal: las columnas se apilan */
+    .form-grid,
+    .form-grid-3 {
+        grid-template-columns: 1fr; /* Cambia de 2 o 3 columnas a solo 1 */
+    }
+
+    /* Historial más compacto */
+    #historial-lista li {
+        flex-direction: column; /* Apila el contenido de la lista */
+        align-items: flex-start; /* Alinea todo a la izquierda */
+        gap: 0.5rem;
+    }
+    .historial-botones {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end; /* Mueve los botones a la derecha */
+    }
+    .historial-botones button {
+        flex-grow: 1; /* Hace que los botones ocupen el espacio */
+        text-align: center;
+    }
+}
